@@ -61,5 +61,5 @@ Evaluated across two consecutive runs to separate MATLAB cold-start JIT compilat
 
 ## References & Acknowledgments
 
-* **Base 2D Framework:** Adapted from Paul Premakumar (2016), [A* (A Star) Search for Path Planning Tutorial (Version 1.2.0)](https://mathworks.com), MATLAB Central File Exchange.
+* **Base 2D Framework:** Adapted from Paul Premakumar (2016), [A* (A Star) Search for Path Planning Tutorial (Version 1.2.0)](https://www.mathworks.com/matlabcentral/fileexchange/26248-a-a-star-search-for-path-planning-tutorial?s_tid=srchtitle_support_results_12_Path+Planning), MATLAB Central File Exchange.
 * **Academic Context:** Developed for **ECEN 331 (Autonomous Vehicle Systems)** at Santa Clara University under the guidance of Prof. Tokunbo Ogunfunmi.
