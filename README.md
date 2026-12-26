@@ -2,7 +2,7 @@
 
 **Autonomous Vehicle Systems Course Project (ECEN 331 — Santa Clara University)**
 
-An extension of Paul Premakumar's [2D A* Search for Path Planning Tutorial](https://mathworks.com) into a full **3D (x, y, z) volumetric navigation environment** in MATLAB. Designed to model multi-level vehicle routing—such as highway overpasses, ramps, and multi-story parking structures—this project upgrades 8-neighbor planar search to **26-neighbor volumetric search**, fixes a start-node visualization bug from the base tutorial, and benchmarks **3D Euclidean**, **3D Manhattan**, and **3D Frenet-Serret** distance heuristics.
+An extension of Paul Premakumar's [2D A* Search for Path Planning Tutorial](https://www.mathworks.com/matlabcentral/fileexchange/26248-a-a-star-search-for-path-planning-tutorial?s_tid=srchtitle_support_results_12_Path+Planning) into a full **3D (x, y, z) volumetric navigation environment** in MATLAB. Designed to model multi-level vehicle routing—such as highway overpasses, ramps, and multi-story parking structures—this project upgrades 8-neighbor planar search to **26-neighbor volumetric search**, fixes a start-node visualization bug from the base tutorial, and benchmarks **3D Euclidean**, **3D Manhattan**, and **3D Frenet-Serret** distance heuristics.
 
 ---
 
