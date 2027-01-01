@@ -4,8 +4,7 @@ function new_row = insert_open_mod(xval,yval,zval,parent_xval,parent_yval,parent
 %--------------------------------------------------------------------------
 %IS ON LIST 1/0 |X val |Y val |Parent X val |Parent Y val |h(n) |g(n)|f(n)|
 %-------------------------------------------------------------------------
-%
-%   Copyright 2009-2010 The MathWorks, Inc.
+
 new_row = zeros(1, 10); % Pre-allocate 1x10 row vector
 new_row(1, 1)  = 1;
 new_row(1, 2)  = xval;
