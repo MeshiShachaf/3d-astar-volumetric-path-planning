@@ -1,29 +1,29 @@
-<div style="margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #eaecef;">
-  <a href="https://github.io" style="margin-right: 16px; font-weight: bold;">← Back to Portfolio</a>
-  <a href="https://github.com/MeshiShachaf/3d-astar-volumetric-path-planning" style="margin-right: 16px;">GitHub Repo</a>
-  <a href="#results">Benchmarks</a>
-</div>
+3D Volumetric Path Planner
 
-# 3D Volumetric Path Planner
+An upgraded spatial routing engine in MATLAB designed for multi-level vehicle navigation across ramps, overpasses, and stacked parking decks.
 
-An upgraded spatial search engine in MATLAB built to model multi-level routing through ramps, overpasses, and parking decks.
+Visual Overview
 
-## Key Highlights
-* **Full 3D Expansion:** Evaluates 26 neighboring cubes in a 6×6×6 grid instead of flat 2D movement.
-* **Heuristic Comparison:** Tests straight-line, grid-step, and curve-following distance metrics side by side.
-* **Transparent Rendering:** Draws translucent cubes so internal paths remain easy to inspect.
+(Replace your-image-filename.png above with an image file inside your media folder.)
 
-## Visual Overview
-<img src="../media/your-image-filename.png" alt="3D trajectory plot" style="border-radius: 8px; max-width: 100%; border: 1px solid #ddd;" />
+System Upgrades {#system-upgrades}
 
-## Results {#results}
-* **Fewer Explored Nodes:** Curve-guided search cut visited cubes by **18.6%** (105 vs. 129) while keeping the optimal 11.88-unit path.
-* **Faster Steady Execution:** Caching the reference frame reduced solve time by **85.8%** (down to 0.0149 s).
+• 26-Neighbor Volumetric Search: Expands through a 6×6×6 grid (216 voxels) with orthogonal (1.0), planar diagonal (√2), and space diagonal (√3) step costs.
+• Repeatable Baffle Course: Uses programmatic walls (32 blocked cells, ~14.8% density) to test obstacle avoidance consistently.
+• Custom Heuristic Suite: Compares straight-line, grid-step, and curve-following distance metrics side by side.
+• Translucent Rendering: Plots semi-transparent cubes so interior 3D trajectories remain visible from any angle.
 
-### What Is Happening in the Results
+Benchmark Results {#benchmarks}
 
-* **Search Efficiency vs. Path Optimality:** Guiding the search along a 3D Frenet-Serret curve cuts visited voxels from 129 down to 105 (an **18.6% reduction**) while matching the exact shortest path length (**11.88 units** in 10 steps with 5 bends). Manhattan distance runs slightly faster in steady state (**0.0135 s**) because it avoids square roots, but it overestimates diagonal steps, causing it to visit more voxels (**140**) and take a longer, non-optimal path (**12.66 units**).
-* **Persistent Memory Speedup:** Recomputing the 3D reference curve and `(T, N, B)` frame at every voxel takes **0.1052 s** in steady state (Uncached V2). Storing the curve in MATLAB's `persistent` memory (Cached V1) drops steady-state runtime to **0.0149 s**—an **85.8% reduction** (over **7× faster**), matching basic Euclidean speed (**0.0144 s**).
-* **Cold-Start Execution Order (Run 1):** Run 1 reflects MATLAB's initial JIT compilation overhead. Because the tests were run sequentially in one session, whichever heuristic ran first absorbed the startup penalty for compiling shared helper functions, making later cold runs appear slightly faster than simpler math. **Run 2 (Steady-State)** reflects true algorithmic runtime.
-* **Tie-Breaking Variance (105 vs. 109 Visited Voxels):** Both Frenet versions use the same underlying curve geometry, so the small difference in visited nodes (`105` vs. `109`) occurs when neighboring voxels have identical `f(n)` costs. Tiny floating-point differences (`~1e-16`) or insertion order determine which tied voxel is popped first, slightly shifting the search frontier without changing the final 11.88-unit path.
+Tested on the 32-voxel obstacle course across two runs to separate MATLAB startup compilation from steady-state speed:
+• 3D Euclidean: 129 visited voxels | 10 steps (11.88 units, 5 bends) | 0.0467 s cold / 0.0144 s steady
+• 3D Manhattan: 140 visited voxels | 11 steps (12.66 units, 6 bends) | 0.0491 s cold / 0.0135 s steady
+• 3D Frenet (Cached): 105 visited voxels (-18.6%) | 10 steps (11.88 units, 5 bends) | 0.0402 s cold / 0.0149 s steady
+• 3D Frenet (Uncached): 109 visited voxels | 10 steps (11.88 units, 5 bends) | 0.1319 s cold / 0.1052 s steady
 
+What Is Happening in the Results
+
+• Search Efficiency vs. Path Optimality: Guiding search along a curved reference frame cuts visited voxels from 129 to 105 (18.6% fewer) while preserving the shortest path (11.88 units, 10 steps, 5 bends). Grid-step Manhattan distance runs slightly faster (0.0135 s) by skipping square roots, but overestimates diagonals—visiting 140 voxels and producing a longer 12.66-unit route.
+• Persistent Memory Speedup: Recomputing the reference frame at every voxel takes 0.1052 s (Uncached). Storing the curve in MATLAB's persistent memory (Cached) drops steady runtime to 0.0149 s—an 85.8% speedup (over 7× faster), matching basic Euclidean speed (0.0144 s).
+• Cold-Start Run Order (Run 1): Initial run times include MATLAB's one-time JIT compilation overhead. Because scripts ran sequentially in one session, whichever method executed first absorbed the shared helper startup cost, making later cold runs appear faster than simpler math. Run 2 shows true steady-state speed.
+• Tie-Breaking Variance (105 vs. 109 Visited): Both curve-guided versions share the same geometry. The small difference in explored cubes happens when adjacent voxels share identical f(n) scores—tiny floating-point differences (~1e-16) or insertion order determine which tied cube expands first without changing the final 11.88-unit path.
