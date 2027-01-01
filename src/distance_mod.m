@@ -1,6 +1,6 @@
 function dist = distance_mod(x1,y1,z1,x2,y2,z2,mode)
 %This function calculates the distance between any two cartesian 
-%coordinates using Euclidean, Manhattan, or 3D Frenet distance..
+%coordinates using Euclidean, Manhattan, or 3D Frenet distance.
 
 switch mode
     case 1
