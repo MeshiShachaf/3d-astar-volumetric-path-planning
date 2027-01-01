@@ -3,8 +3,6 @@ function exp_array=expand_array_mod(node_x,node_y,node_z,hn,xTarget,yTarget,zTar
     %This function takes a node and returns the expanded list
     %of successors,with the calculated fn values.
     %The criteria being none of the successors are on the CLOSED list.
-    %
-    %   Copyright 2009-2010 The MathWorks, Inc.
     
     exp_array=[];
     exp_count=1;
