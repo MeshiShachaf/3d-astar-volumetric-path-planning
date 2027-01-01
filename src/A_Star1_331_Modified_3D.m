@@ -1,9 +1,3 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% A* ALGORITHM Demo
-% Interactive A* search demo
-% 04-26-2005
-%   Copyright 2009-2010 The MathWorks, Inc.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 close all; clear
 
 % Mode change
