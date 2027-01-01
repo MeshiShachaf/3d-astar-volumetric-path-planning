@@ -2,8 +2,6 @@ function i_min = min_fn_mod(OPEN,OPEN_COUNT,xTarget,yTarget,zTarget)
 %Function to return the Node with minimum fn
 % This function takes the list OPEN as its input and returns the index of the
 % node that has the least cost
-%
-%   Copyright 2009-2010 The MathWorks, Inc.
 
  temp_array=[];
  k=1;
